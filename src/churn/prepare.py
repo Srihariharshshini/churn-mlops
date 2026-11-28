@@ -6,9 +6,7 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 
 from churn.config import load_params
-from churn.config import load_params
 from churn.schema import RAW_SCHEMA
-
 
 
 def clean(df: pd.DataFrame) -> pd.DataFrame:
@@ -16,13 +14,9 @@ def clean(df: pd.DataFrame) -> pd.DataFrame:
     return df.drop_duplicates(subset="customer_id").reset_index(drop=True)
 
 
-def split(
-    df: pd.DataFrame, test_size: float, seed: int
-) -> tuple[pd.DataFrame, pd.DataFrame]:
+def split(df: pd.DataFrame, test_size: float, seed: int) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Split customers while preserving the churn proportion in both groups."""
-    return train_test_split(
-        df, test_size=test_size, random_state=seed, stratify=df["churn"]
-    )
+    return train_test_split(df, test_size=test_size, random_state=seed, stratify=df["churn"])
 
 
 def main() -> None:

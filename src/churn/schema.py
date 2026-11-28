@@ -1,4 +1,4 @@
-﻿"""Validate customer data for training and scoring."""
+"""Validate customer data for training and scoring."""
 
 from __future__ import annotations
 
@@ -23,10 +23,7 @@ RAW_SCHEMA = pa.DataFrameSchema(
     checks=pa.Check(
         lambda df: (
             df["total_charges"].isna()
-            | (
-                df["total_charges"]
-                <= df["tenure_months"] * df["monthly_charges"] * 1.10 + 1.0
-            )
+            | (df["total_charges"] <= df["tenure_months"] * df["monthly_charges"] * 1.10 + 1.0)
         ),
         error="total_charges inconsistent with tenure_months x monthly_charges",
     ),
@@ -42,9 +39,7 @@ class BatchError(ValueError):
     """The export as a whole is unusable."""
 
 
-def check_batch(
-    df: pd.DataFrame, min_rows: int = 100, max_missing: float = 0.05
-) -> None:
+def check_batch(df: pd.DataFrame, min_rows: int = 100, max_missing: float = 0.05) -> None:
     """Reject an export that is too small or has a mostly incomplete column."""
     if len(df) < min_rows:
         raise BatchError(f"only {len(df)} rows (minimum {min_rows}): incomplete export?")

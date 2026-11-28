@@ -14,3 +14,16 @@ train: ## Prepare the data and train the model
 	uv run python -m churn.train
 
 .PHONY: help install data train
+
+lint: ## Check style and common bugs
+	uv run ruff check .
+	uv run ruff format --check .
+
+format: ## Fix style automatically
+	uv run ruff check --fix .
+	uv run ruff format .
+
+test: ## Run the test suite
+	uv run pytest
+
+.PHONY: lint format test
