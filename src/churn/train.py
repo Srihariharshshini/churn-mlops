@@ -1,5 +1,6 @@
 """Train, evaluate, and save the churn pipeline."""
 
+import json
 from pathlib import Path
 
 import joblib
@@ -27,6 +28,13 @@ def main() -> None:
 
     Path("models").mkdir(exist_ok=True)
     joblib.dump(pipeline, "models/model.joblib")
+
+    metrics = {
+        "roc_auc": float(roc_auc),
+        "accuracy": float(accuracy),
+        "baseline_accuracy": float(baseline),
+    }
+    Path("metrics.json").write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
     print(f"train: roc_auc={roc_auc:.4f} accuracy={accuracy:.4f} (baseline {baseline:.4f})")
 
 

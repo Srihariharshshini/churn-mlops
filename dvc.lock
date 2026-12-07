@@ -60,8 +60,8 @@ stages:
       size: 2708
     - path: src/churn/train.py
       hash: md5
-      md5: 972c5fadc2cfd263e6b0c63059de1e97
-      size: 1023
+      md5: caad2ff671881d087d68cfbf49f8295a
+      size: 1310
     - path: uv.lock
       hash: md5
       md5: 46f93ca77ca001eaae450ff586f784bc
@@ -79,6 +79,10 @@ stages:
             max_depth: 8
             min_samples_leaf: 5
     outs:
+    - path: metrics.json
+      hash: md5
+      md5: f120de813cf741b58c792d5f30f42f2c
+      size: 92
     - path: models/model.joblib
       hash: md5
       md5: 89c55f78a53842f0f08a3bfabad44a60
