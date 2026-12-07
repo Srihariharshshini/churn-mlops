@@ -1,0 +1,85 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: uv run --locked --extra train python -m churn.prepare
+    deps:
+    - path: data/raw/customers.csv
+      hash: md5
+      md5: 9006d1924cf0f7dacc4f1a5eedb22610
+      size: 319495
+    - path: src/churn/config.py
+      hash: md5
+      md5: c0c9135dd321a992aa959b3234796582
+      size: 393
+    - path: src/churn/prepare.py
+      hash: md5
+      md5: c97ec847384fee4aba9e61b5e85099e2
+      size: 1213
+    - path: src/churn/schema.py
+      hash: md5
+      md5: 41c637dbc55ee38681d4439da48ca1c9
+      size: 2907
+    - path: uv.lock
+      hash: md5
+      md5: 46f93ca77ca001eaae450ff586f784bc
+      size: 391353
+    params:
+      params.yaml:
+        data:
+          raw_path: data/raw/customers.csv
+          processed_dir: data/processed
+          test_size: 0.2
+        seed: 42
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: f5e38419900ee81617c9596aa382f41c
+      size: 63778
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 3f138d10b47ff00bb2c88ed87a45fcef
+      size: 254287
+  train:
+    cmd: uv run --locked --extra train python -m churn.train
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: f5e38419900ee81617c9596aa382f41c
+      size: 63778
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 3f138d10b47ff00bb2c88ed87a45fcef
+      size: 254287
+    - path: src/churn/config.py
+      hash: md5
+      md5: c0c9135dd321a992aa959b3234796582
+      size: 393
+    - path: src/churn/features.py
+      hash: md5
+      md5: f1e1eb1f1386045086dd93ab70200b2f
+      size: 2708
+    - path: src/churn/train.py
+      hash: md5
+      md5: 972c5fadc2cfd263e6b0c63059de1e97
+      size: 1023
+    - path: uv.lock
+      hash: md5
+      md5: 46f93ca77ca001eaae450ff586f784bc
+      size: 391353
+    params:
+      params.yaml:
+        data.processed_dir: data/processed
+        seed: 42
+        train:
+          model: random_forest
+          logistic_regression:
+            C: 1.0
+          random_forest:
+            n_estimators: 200
+            max_depth: 8
+            min_samples_leaf: 5
+    outs:
+    - path: models/model.joblib
+      hash: md5
+      md5: 89c55f78a53842f0f08a3bfabad44a60
+      size: 4091810
