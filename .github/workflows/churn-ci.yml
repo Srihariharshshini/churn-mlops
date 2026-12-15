@@ -113,3 +113,40 @@ jobs:
       - name: Check the API and model inside the container
         run: |
           docker run --rm churn-api:ci python -c "import os, joblib; from churn.api import app; model = joblib.load('models/model.joblib'); assert os.getuid() != 0; assert model.classes_.tolist() == [0, 1]; print('PASS:', app.title)"
+
+      - name: Save the tested image for publishing
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: docker save churn-api:ci | gzip > churn-api.tar.gz
+
+      - name: Upload the tested image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v6
+        with:
+          name: churn-tested-image
+          path: churn-api.tar.gz
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Download the tested image
+        uses: actions/download-artifact@v7
+        with:
+          name: churn-tested-image
+
+      - name: Publish to GHCR
+        env:
+          GHCR_TOKEN: ${{ github.token }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_SHA}"
+          docker load --input churn-api.tar.gz
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker tag churn-api:ci "$image"
+          docker push "$image"
+          echo "Published image: \`$image\`" >> "$GITHUB_STEP_SUMMARY"
