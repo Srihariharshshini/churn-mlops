@@ -32,3 +32,57 @@ jobs:
 
       - name: Run tests
         run: uv run --locked --extra train pytest -q
+
+  train:
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install uv and project dependencies
+        run: |
+          python -m pip install uv==0.12.23
+          uv sync --locked --extra train
+
+      - name: Download and verify the training data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download ci-data-v1 \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern customers.csv \
+            --dir data/raw
+          expected=$(awk '$1 == "-" && $2 == "md5:" {print $3}' data/raw/customers.csv.dvc)
+          test -n "$expected"
+          printf '%s  %s\n' "$expected" data/raw/customers.csv | md5sum --check
+
+      - name: Retrain the model
+        run: uv run --locked --extra train dvc repro
+
+      - name: Check model quality
+        run: |
+          uv run --locked --extra train python - <<'PY'
+          import json
+          import math
+          from pathlib import Path
+
+          score = float(json.loads(Path("metrics.json").read_text())["roc_auc"])
+          print(f"ROC AUC: {score:.4f} (minimum: 0.75)")
+          if not math.isfinite(score) or score < 0.75:
+              raise SystemExit("Model failed the ROC AUC quality gate.")
+          PY
+
+      - name: Save the model and metrics
+        uses: actions/upload-artifact@v4
+        with:
+          name: churn-model
+          path: |
+            models/model.joblib
+            metrics.json
+          if-no-files-found: error
