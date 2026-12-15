@@ -79,10 +79,32 @@ jobs:
           PY
 
       - name: Save the model and metrics
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: churn-model
           path: |
             models/model.joblib
             metrics.json
           if-no-files-found: error
+
+  image:
+    needs: train
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Download the trained model
+        uses: actions/download-artifact@v7
+        with:
+          name: churn-model
+          path: .
+
+      - name: Build the Docker image
+        run: |
+          test -s models/model.joblib
+          docker build --tag churn-api:ci .
+
+      - name: Check the API and model inside the container
+        run: |
+          docker run --rm churn-api:ci python -c "import os, joblib; from churn.api import app; model = joblib.load('models/model.joblib'); assert os.getuid() != 0; assert model.classes_.tolist() == [0, 1]; print('PASS:', app.title)"
