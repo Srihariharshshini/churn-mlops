@@ -1,0 +1,13 @@
+{
+  "rows": 1000,
+  "champion_roc_auc": 0.7332082969675586,
+  "challenger_roc_auc": 0.8692503388980707,
+  "auc_difference": 0.13604204193051206,
+  "bootstrap_interval": [
+    0.10608635401385297,
+    0.16694443928617858
+  ],
+  "promote": true,
+  "champion_version": 1,
+  "challenger_version": 2
+}

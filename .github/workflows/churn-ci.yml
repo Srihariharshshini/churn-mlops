@@ -72,7 +72,7 @@ jobs:
           import math
           from pathlib import Path
 
-          score = float(json.loads(Path("metrics.json").read_text())["roc_auc"])
+          score = float(json.loads(Path("reports/metrics.json").read_text())["roc_auc"])
           print(f"ROC AUC: {score:.4f} (minimum: 0.75)")
           if not math.isfinite(score) or score < 0.75:
               raise SystemExit("Model failed the ROC AUC quality gate.")
@@ -81,7 +81,7 @@ jobs:
       - name: Report model metrics
         run: |
           echo '### Churn model metrics' >> "$GITHUB_STEP_SUMMARY"
-          uv run --locked --extra train python -c 'import json; from pathlib import Path; m = json.loads(Path("metrics.json").read_text()); print("\n| Metric | Value |\n|---|---:|"); [print(f"| {k} | {m[k]:.4f} |") for k in ("roc_auc", "accuracy", "baseline_accuracy")]' >> "$GITHUB_STEP_SUMMARY"
+          uv run --locked --extra train python -c 'import json; from pathlib import Path; m = json.loads(Path("reports/metrics.json").read_text()); print("\n| Metric | Value |\n|---|---:|"); [print(f"| {k} | {m[k]:.4f} |") for k in ("roc_auc", "accuracy", "baseline_accuracy")]' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Save the model and metrics
         uses: actions/upload-artifact@v6
@@ -89,7 +89,7 @@ jobs:
           name: churn-model
           path: |
             models/model.joblib
-            metrics.json
+            reports/metrics.json
           if-no-files-found: error
 
   image:

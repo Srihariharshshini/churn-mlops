@@ -21,6 +21,8 @@ train = [
     "dvc>=3.50",
 ]
 
+experiments = ["mlflow>=3,<4", "optuna>=4,<5"]
+
 [build-system]
 requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"

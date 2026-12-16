@@ -1,0 +1,5 @@
+cv_roc_auc: 0.8116018789999684
+random_forest:
+  max_depth: 7
+  min_samples_leaf: 11
+  n_estimators: 150

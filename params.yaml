@@ -1,10 +1,8 @@
 seed: 42
-
 data:
   raw_path: data/raw/customers.csv
   processed_dir: data/processed
   test_size: 0.2
-
 train:
   model: random_forest
   logistic_regression:
@@ -13,3 +11,6 @@ train:
     n_estimators: 200
     max_depth: 8
     min_samples_leaf: 5
+evaluate:
+  threshold: 0.5
+  min_roc_auc: 0.75

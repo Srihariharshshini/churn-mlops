@@ -1,0 +1,58 @@
+{
+  "rows": 1000,
+  "features": {
+    "tenure_months": {
+      "psi": 0.008777004371628509,
+      "ks_p_value": 0.969244349583126,
+      "wasserstein": 0.3852500000000006
+    },
+    "monthly_charges": {
+      "psi": 0.15445458618861702,
+      "ks_p_value": 1.0380463949937078e-14,
+      "wasserstein": 8.0839825
+    },
+    "total_charges": {
+      "psi": 0.024850929504106452,
+      "ks_p_value": 0.0021915097470870475,
+      "wasserstein": 212.51525494569884
+    },
+    "support_calls": {
+      "psi": 0.13548282911714443,
+      "ks_p_value": 3.256428929639827e-14,
+      "wasserstein": 0.44425000000000003
+    },
+    "contract": {
+      "psi": 0.03096437512353822,
+      "chi_square_p_value": 5.730515593083702e-06
+    },
+    "payment_method": {
+      "psi": 0.0035888558056075427,
+      "chi_square_p_value": 0.23327784145135808
+    },
+    "internet_service": {
+      "psi": 0.0012758758533292689,
+      "chi_square_p_value": 0.6041316372264428
+    },
+    "is_senior": {
+      "psi": 0.0007784274574045709,
+      "chi_square_p_value": 0.4218317452219923
+    }
+  },
+  "domain_roc_auc": 0.6862416666666665,
+  "estimated_without_labels": {
+    "precision": 0.6948839439701266,
+    "recall": 0.5668272415321279,
+    "churn_rate": 0.35551633546517675
+  },
+  "performance": {
+    "metrics": {
+      "roc_auc": 0.8089595037453184,
+      "accuracy": 0.756,
+      "baseline_accuracy": 0.712,
+      "f1": 0.5778546712802768,
+      "precision": 0.5758620689655173,
+      "recall": 0.5798611111111112
+    },
+    "actual_churn_rate": 0.288
+  }
+}

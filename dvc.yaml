@@ -1,34 +1,46 @@
 stages:
   prepare:
-    cmd: uv run --locked --extra train python -m churn.prepare
+    cmd: python -m churn.prepare
     deps:
-      - data/raw/customers.csv
-      - src/churn/prepare.py
-      - src/churn/schema.py
-      - src/churn/config.py
-      - uv.lock
+    - data/raw/customers.csv
+    - src/churn/prepare.py
+    - src/churn/schema.py
+    - src/churn/config.py
+    - uv.lock
     params:
-      - seed
-      - data
+    - seed
+    - data
     outs:
-      - data/processed/train.csv
-      - data/processed/test.csv
-
+    - data/processed/train.csv
+    - data/processed/test.csv
   train:
-    cmd: uv run --locked --extra train python -m churn.train
+    cmd: python -m churn.train
     deps:
-      - data/processed/train.csv
-      - data/processed/test.csv
-      - src/churn/train.py
-      - src/churn/features.py
-      - src/churn/config.py
-      - uv.lock
+    - data/processed/train.csv
+    - src/churn/tracking.py
+    - src/churn/train.py
+    - src/churn/features.py
+    - src/churn/config.py
+    - uv.lock
     params:
-      - seed
-      - data.processed_dir
-      - train
+    - seed
+    - data.processed_dir
+    - train
     outs:
-      - models/model.joblib
+    - models/model.joblib
+  evaluate:
+    cmd: python -m churn.evaluate
+    deps:
+    - data/processed/test.csv
+    - models/model.joblib
+    - src/churn/tracking.py
+    - src/churn/evaluate.py
+    - src/churn/features.py
+    - src/churn/config.py
+    - uv.lock
+    params:
+    - data.processed_dir
+    - evaluate
     metrics:
-      - metrics.json:
-          cache: false
+    - reports/metrics.json:
+        cache: false
