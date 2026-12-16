@@ -1,5 +1,5 @@
 {
-  "roc_auc": 0.8427830766207657,
-  "accuracy": 0.794,
-  "baseline_accuracy": 0.727
+  "roc_auc": 0.8720184531532663,
+  "accuracy": 0.808,
+  "baseline_accuracy": 0.687
 }

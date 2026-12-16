@@ -5,24 +5,24 @@ stages:
     deps:
     - path: data/raw/customers.csv
       hash: md5
-      md5: 9006d1924cf0f7dacc4f1a5eedb22610
-      size: 319495
+      md5: 76d20d2d8beec31aeb1041870b93f588
+      size: 330704
     - path: src/churn/config.py
       hash: md5
-      md5: c0c9135dd321a992aa959b3234796582
-      size: 393
+      md5: 0f5657791e18a25f08fad9bbe774e7bb
+      size: 409
     - path: src/churn/prepare.py
       hash: md5
-      md5: c97ec847384fee4aba9e61b5e85099e2
-      size: 1213
+      md5: 0c73a309b3524391b125184f537f207d
+      size: 1249
     - path: src/churn/schema.py
       hash: md5
-      md5: 41c637dbc55ee38681d4439da48ca1c9
-      size: 2907
+      md5: 2226c52f53c7b838ab2406359d112da1
+      size: 2980
     - path: uv.lock
       hash: md5
-      md5: 46f93ca77ca001eaae450ff586f784bc
-      size: 391353
+      md5: 5886fb0a733572dd70eb9001daeed575
+      size: 398882
     params:
       params.yaml:
         data:
@@ -33,39 +33,39 @@ stages:
     outs:
     - path: data/processed/test.csv
       hash: md5
-      md5: f5e38419900ee81617c9596aa382f41c
-      size: 63778
+      md5: 5ff1e84c3a9c262f736bf88814693117
+      size: 66100
     - path: data/processed/train.csv
       hash: md5
-      md5: 3f138d10b47ff00bb2c88ed87a45fcef
-      size: 254287
+      md5: 4fa9aa573d6623065614c44fba356ba3
+      size: 263085
   train:
     cmd: uv run --locked --extra train python -m churn.train
     deps:
     - path: data/processed/test.csv
       hash: md5
-      md5: f5e38419900ee81617c9596aa382f41c
-      size: 63778
+      md5: 5ff1e84c3a9c262f736bf88814693117
+      size: 66100
     - path: data/processed/train.csv
       hash: md5
-      md5: 3f138d10b47ff00bb2c88ed87a45fcef
-      size: 254287
+      md5: 4fa9aa573d6623065614c44fba356ba3
+      size: 263085
     - path: src/churn/config.py
       hash: md5
-      md5: c0c9135dd321a992aa959b3234796582
-      size: 393
+      md5: 0f5657791e18a25f08fad9bbe774e7bb
+      size: 409
     - path: src/churn/features.py
       hash: md5
-      md5: f1e1eb1f1386045086dd93ab70200b2f
-      size: 2708
+      md5: 4d28fbd79aad6c5649e0a92978a59efa
+      size: 2785
     - path: src/churn/train.py
       hash: md5
       md5: caad2ff671881d087d68cfbf49f8295a
       size: 1310
     - path: uv.lock
       hash: md5
-      md5: 46f93ca77ca001eaae450ff586f784bc
-      size: 391353
+      md5: 5886fb0a733572dd70eb9001daeed575
+      size: 398882
     params:
       params.yaml:
         data.processed_dir: data/processed
@@ -81,9 +81,9 @@ stages:
     outs:
     - path: metrics.json
       hash: md5
-      md5: f120de813cf741b58c792d5f30f42f2c
+      md5: 6326d38c48a82ae8bbd3eec96bd60403
       size: 92
     - path: models/model.joblib
       hash: md5
-      md5: 89c55f78a53842f0f08a3bfabad44a60
-      size: 4091810
+      md5: 8ca7ddebbbf4f8603422d6664096c0e9
+      size: 3931330
